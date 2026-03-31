@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sanatan Book Store</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:bisque;
+}
+
+#loginBox{
+width:350px;
+margin:60px auto;
+background:white;
+padding:65px;
+border-radius:15px;
+text-align:center;
+}
+
+#loginBox input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+#loginBox button{
+width:90%;
+padding:10px;
+background:#f39c12;
+color:white;
+border:none;
+cursor:pointer;
+font-size:15px;
+}
+
+#books{
+display:none;
+margin-top:40px;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.book{
+background:white;
+padding:15px;
+width:180px;
+text-align:center;
+border-radius:10px;
+}
+
+.book img{
+width:140px;
+height:180px;
+}
+
+.book button{
+padding:8px 14px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#orderForm{
+display:none;
+background:white;
+width:350px;
+margin:40px auto;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+#orderForm input, #orderForm textarea, #orderForm select{
+width:80%;
+padding:8px;
+margin:8px 0;
+}
+
+#orderForm button{
+padding:10px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Welcome To Sanatan Book Store</h1>
+<img src="img/main.jpg.png"  height="150px" style="margin-left: 1050px;">
+<div id="loginBox">
+<h2>Login here</h2>
+
+<input type="text" id="Email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<div id="books">
+
+<div class="book">
+<img src="img/sanatan.jpg.jpg">
+<h4>Sanatan<br>₹340</h4>
+<button onclick="buyBook('Sanatan')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/ramayana.jpg.webp">
+<h4>Ramayan<br>₹250</h4>
+<button onclick="buyBook('Ramayan')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/mh.jpg.jpg">
+<h4>Mahabharat<br>₹300</h4>
+<button onclick="buyBook('Mahabharat')">Buy</button>
+</div>
+<div class="book">
+<img src="img/bgita.jpg.webp">
+<h4>Bhagwat Gita<br>₹200</h4>
+<button onclick="buyBook('Bhagwat Gita')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/shiv.jpg.webp">
+<h4>Shiv Puran<br>₹150</h4>
+<button onclick="buyBook('Shiv Puran')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/hanuman.jpg.jpg">
+<h4>Hanuman Chalisa<br>₹200</h4>
+<button onclick="buyBook('Hanuman Chalisa')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/sved.jpg.jpg">
+<h4>Samved<br>₹230</h4>
+<button onclick="buyBook('Samved')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/ruved.jpg.jpg">
+<h4>Rugved<br>₹250</h4>
+<button onclick="buyBook('Rugved')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/Yajurveda.jpg">
+<h4>Yajurved<br>₹280</h4>
+<button onclick="buyBook('Yajurved')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/atved.jpg.jpg">
+<h4>Atharvaved<br>₹150</h4>
+<button onclick="buyBook('Atharvaveda')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/bmp.jpg.jpg">
+<h4>Brahma Puran<br>₹120</h4>
+<button onclick="buyBook('Brahma Puran')">Buy</button>
+</div>
+
+<div class="book">
+<img src="img/vishnupuran.jpg">
+<h4>Vishnu Puran<br>₹190</h4>
+<button onclick="buyBook('Vishnu Puran')">Buy</button>
+</div>
+</div>
+
+<div id="orderForm">
+
+<h2>Book Order</h2>
+
+<input type="text" id="fullname" placeholder="Full Name">
+
+<textarea id="address" placeholder="Address"></textarea>
+
+
+<input type="text" id="mobile" placeholder="Mobile Number">
+
+<select id="cart">
+<option value="">Select Quantity</option>
+<option>1</option>
+<option>2</option>
+</select>
+
+<select id="payment">
+<option value="">--Select Payment Method--</option>
+<option>Cash on Delivery</option>
+<option>UPI</option>
+</select>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+
+var selectedBook="";
+
+function login(){
+var E=document.getElementById("Email").value;
+var p=document.getElementById("password").value;
+
+if(E==="sanatan@gmail.com" && p==="123"){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("books").style.display="flex";
+}else{
+alert("Wrong Email or Password Wrong");
+}
+}
+
+function buyBook(book){
+selectedBook=book;
+document.getElementById("books").style.display="none";
+document.getElementById("orderForm").style.display="block";
+}
+
+function placeOrder(){
+var name=document.getElementById("fullname").value;
+var address=document.getElementById("address").value;
+var mobile=document.getElementById("mobile").value; 
+var cart=document.getElementById("cart").value;
+var payment=document.getElementById("payment").value;
+
+if(name=="" || address=="" || mobile=="" || cart=="" || payment==""){
+alert("Please fill all details");
+}else{
+alert("Order Successful!\nBook: "+selectedBook+
+"\nName: "+name+
+"\nMobile: "+mobile+
+"\nPayment: "+payment);
+
+document.getElementById("orderForm").style.display="none";
+document.getElementById("loginBox").style.display="block";
+
+document.getElementById("fullname").value="";
+document.getElementById("address").value="";
+document.getElementById("mobile").value="";
+document.getElementById("cart").value="";
+document.getElementById("payment").value="";
+}
+}
+</script>
+
+</body>
+</html>
